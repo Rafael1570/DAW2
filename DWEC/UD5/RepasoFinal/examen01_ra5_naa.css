@@ -1,0 +1,42 @@
+body {
+  font-family: sans-serif;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  margin-bottom: 5px;
+  background-color: #fff;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  transition: background-color 0.2s;
+}
+
+li.seleccionado {
+  background-color: lightgreen;
+}
+
+li.hover {
+  background-color: lightblue;
+}
+
+#vista {
+  margin-top: 20px;
+}
+
+#vistaJuego {
+  max-width: 300px;
+  border: 2px solid #000;
+}
+
+button {
+  margin-top: 10px;
+  margin-right: 10px;
+  padding: 10px;
+}

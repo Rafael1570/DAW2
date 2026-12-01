@@ -25,99 +25,96 @@
 // Clase CSS para las miniaturas: thumb. Selección actual: seleccionada.
 
 // PASO 1. Trabajad con los SEIS primeros monumentos del array.
-const gaPrimeroSeis = monumentos.slice(0, 6);
+// datos.js se ejecuta antes que este archivo y ya contiene el array monumentos.
+// slice(0, 6) toma las posiciones 0 a 5 y deja intacto el catálogo original.
+const gaPrimerosSeis = monumentos.slice(0, 6);
 // PASO 2. Preparad una variable que indique qué imagen se está mostrando.
-let imagenMostrada = 0; // índice de la imagen actual (0 a 5)
+// Los índices empiezan en 0, así que el valor inicial representa el primer monumento.
+let gaIndiceActual = 0;
+
+// Buscamos por su id los elementos del HTML que cambiaremos al elegir una imagen.
+const gaPrincipal = document.getElementById("ga-principal");
+const gaTitulo = document.getElementById("ga-titulo");
+const gaDescripcion = document.getElementById("ga-descripcion");
 // PASO 3. Cread seis <button class="thumb">, cada uno con un <img>
 //         dentro, e insertadlos en #ga-miniaturas. Las imágenes deben
 //         llevar src y alt correspondientes al monumento.
 //         Cada botón debe llevar el atributo "data-indice" con la posición
 //         (0, 1, 2, 3, 4 o 5) de la miniatura que representa.
-let button1 = document.createElement("button");
-button1.classList.add("thumb");
-button1.setAttribute("data-indice", "0");
-let img1 = document.createElement("img");
-img1.src = gaPrimeroSeis[0].imagen;
-img1.alt = gaPrimeroSeis[0].nombre;
-button1.appendChild(img1);
+const gaMiniaturas = document.getElementById("ga-miniaturas");
+// entries() entrega una pareja [posición, monumento] en cada vuelta del bucle.
+for (const [indice, monumento] of gaPrimerosSeis.entries()) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.classList.add("thumb");
+    // dataset.indice guarda el atributo data-indice para saber qué monumento abre el botón.
+    boton.dataset.indice = indice;
 
-let button2 = document.createElement("button");
-button2.classList.add("thumb");
-button2.setAttribute("data-indice", "1");
-let img2 = document.createElement("img");
-img2.src = gaPrimeroSeis[1].imagen;
-img2.alt = gaPrimeroSeis[1].nombre;
-button2.appendChild(img2);
+    const imagen = document.createElement("img");
+    // src indica dónde está la imagen y alt describe su contenido con el nombre del monumento.
+    imagen.src = monumento.imagen;
+    imagen.alt = monumento.nombre;
+    boton.append(imagen);
 
-let button3 = document.createElement("button");
-button3.classList.add("thumb");
-button3.setAttribute("data-indice", "2");
-let img3 = document.createElement("img");
-img3.src = gaPrimeroSeis[2].imagen;
-img3.alt = gaPrimeroSeis[2].nombre;
-button3.appendChild(img3);
-
-let button4 = document.createElement("button");
-button4.classList.add("thumb");
-button4.setAttribute("data-indice", "3");
-let img4 = document.createElement("img");
-img4.src = gaPrimeroSeis[3].imagen;
-img4.alt = gaPrimeroSeis[3].nombre;
-button4.appendChild(img4);
-
-let button5 = document.createElement("button");
-button5.classList.add("thumb");
-button5.setAttribute("data-indice", "4");
-let img5 = document.createElement("img");
-img5.src = gaPrimeroSeis[4].imagen;
-img5.alt = gaPrimeroSeis[4].nombre;
-button5.appendChild(img5);
-
-let button6 = document.createElement("button");
-button6.classList.add("thumb");
-button6.setAttribute("data-indice", "5");
-let img6 = document.createElement("img");
-img6.src = gaPrimeroSeis[5].imagen;
-img6.alt = gaPrimeroSeis[5].nombre;
-button6.appendChild(img6);
-
-let gaMiniaturas = document.getElementById("ga-miniaturas");
-// PASO 4. Programad los eventos de las seis miniaturas y los botones de navegación.
-let botones = [button1, button2, button3, button4, button5, button6];
-botones.forEach((boton) => {
+    // PASO 4. Asociad el evento de cada miniatura y de los botones de navegación.
+    // Pasamos pulsarMiniatura sin paréntesis para que se ejecute cuando se haga clic.
     boton.addEventListener("click", pulsarMiniatura);
-    gaMiniaturas.appendChild(boton);
-});
+    // El botón ya contiene su imagen. Ahora lo añadimos al contenedor visible.
+    gaMiniaturas.append(boton);
+}
 
-let gaAnterior = document.getElementById("ga-anterior");
-gaAnterior.addEventListener("click", galeriaAnterior);
+document.getElementById("ga-anterior").addEventListener("click", galeriaAnterior);
+document.getElementById("ga-siguiente").addEventListener("click", galeriaSiguiente);
 
-let gaSiguiente = document.getElementById("ga-siguiente");
-gaSiguiente.addEventListener("click", galeriaSiguiente);
 function pulsarMiniatura(event) {
     // PASO 5. Averiguad qué miniatura se ha pulsado y cambiad el índice actual.
     //         Después, actualizad el contenido de la galería.
-     
+    // currentTarget es el botón donde registramos el evento, aunque el clic caiga en su <img>.
+    // Los atributos data-* se leen como texto. Number convierte ese texto en un índice numérico.
+    gaIndiceActual = Number(event.currentTarget.dataset.indice);
+    actualizarGaleria();
 }
 
 function galeriaAnterior() {
     // PASO 6. Retroceded una posición; desde la primera se pasa a la última.
     //         Actualizad después la fotografía y la selección visual.
+    const total = gaPrimerosSeis.length;
+    // Sumamos total antes de calcular el resto (%) para evitar un índice negativo.
+    // Con seis imágenes, retroceder desde 0 da (0 - 1 + 6) % 6 = 5.
+    gaIndiceActual = (gaIndiceActual - 1 + total) % total;
+    actualizarGaleria();
 }
 
 function galeriaSiguiente() {
     // PASO 7. Avanzad una posición; desde la última se pasa a la primera.
     //         Actualizad después la fotografía y la selección visual.
+    // Con seis imágenes, avanzar desde 5 da (5 + 1) % 6 = 0 y vuelve a la primera.
+    gaIndiceActual = (gaIndiceActual + 1) % gaPrimerosSeis.length;
+    actualizarGaleria();
 }
 
 function actualizarGaleria() {
     // PASO 8. Modificad los atributos "src" y "alt" de #ga-principal;
     //         actualizad el texto de #ga-titulo y
     //         el texto con localidad y provincia.
-    // PASO 9. Quitad la clase "seleccionada" a todos los botones "thumb"
-    //         y añadidla
-    //         solamente a la miniatura correspondiente a la imagen actual.
+    // Los tres manejadores llaman a esta función después de cambiar gaIndiceActual.
+    // Buscamos ese monumento y reutilizamos los elementos que ya existen en la página.
+    const monumento = gaPrimerosSeis[gaIndiceActual];
+    gaPrincipal.src = monumento.imagen;
+    gaPrincipal.alt = monumento.nombre;
+    gaTitulo.textContent = monumento.nombre;
+    gaDescripcion.textContent = monumento.localidad + " · " + monumento.provincia;
+
+    // PASO 9. Marcad solo la miniatura correspondiente a la imagen actual.
+    for (const boton of gaMiniaturas.children) {
+        // toggle añade la clase si la comparación da true y la quita si da false.
+        // El CSS dibuja un borde alrededor del único botón con la clase seleccionada.
+        boton.classList.toggle("seleccionada", Number(boton.dataset.indice) === gaIndiceActual);
+    }
 }
 
 // PASO 10. Mostrad inicialmente el primer monumento y marcad su miniatura.
+// Una vez creadas las miniaturas, mostramos el monumento del índice 0 al cargar la página.
+actualizarGaleria();
+
 // COMPROBAD: miniaturas, anterior, siguiente y vuelta circular en ambos extremos.
