@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="DWEC - 2º DAW">
+    <title>Compatibilidad entre navegadores</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <p class="etiqueta">DWEC · RA5 y RA6</p>
+        <h1>Compatibilidad de navegadores</h1>
+        <p>Comprueba los controles nativos y completa las actividades de JavaScript.</p>
+    </header>
+    <main>
+        <section class="tarjeta">
+            <h2>01 · Selector de fecha</h2>
+            <label for="fecha">Elige una fecha:</label>
+            <input type="date" id="fecha" name="fecha">
+            <p class="resultado">Fecha elegida: <strong id="resultadoFecha">Sin seleccionar</strong></p>
+            <!-- APARTADO D: añadir aquí el botón con id="abrirCalendario". -->
+        </section>
+        <section class="tarjeta">
+            <h2>02 · Selector de color</h2>
+            <label for="color">Elige un color:</label>
+            <input type="color" id="color" name="color" value="#2563eb">
+            <p class="resultado">Color elegido: <strong id="resultadoColor">Sin actualizar</strong></p>
+        </section>
+        <section class="tarjeta">
+            <h2>03 · Control deslizante</h2>
+            <label for="tamano">Tamaño del texto (12 a 40 píxeles):</label>
+            <input type="range" id="tamano" name="tamano" min="12" max="40" value="20">
+            <p class="resultado">Tamaño: <strong id="resultadoTamano">20 px</strong></p>
+            <p id="textoMuestra" class="texto-muestra">Este texto cambiará de tamaño.</p>
+        </section>
+        <section class="tarjeta">
+            <h2>04 · Contenido desplegable</h2>
+            <details id="informacion">
+                <summary>¿Qué es la compatibilidad entre navegadores?</summary>
+                <p>Es la capacidad de una página de ofrecer un funcionamiento adecuado en distintos navegadores y versiones, aunque algunos controles nativos puedan tener apariencias diferentes.</p>
+            </details>
+            <p class="resultado">Comprueba cómo se abre, se cierra y cómo se representa su indicador.</p>
+        </section>
+    </main>
+    <footer>Pruebas recomendadas: Chrome · Firefox · Edge</footer>
+</body>
+</html>
