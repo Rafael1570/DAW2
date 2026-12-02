@@ -1,20 +1,28 @@
-# Práctica 2 · Formularios y sesiones
+# Práctica 2 · Formulario y sesiones
 
-Proyecto Symfony 7.4 de la unidad 03. Requiere PHP 8.2 o superior y Composer.
+Cada apartado tiene su propio proyecto Symfony, sus dependencias y sus datos. El ejercicio 3 reúne el flujo completo del enunciado.
 
-Desde esta carpeta, ejecuta:
+| Proyecto | Ruta inicial | Qué puedes probar |
+| --- | --- | --- |
+| [Ejercicio 1 · Login](Ejercicio1-Login/) | `/` o `/login` | Autenticación con los usuarios de prueba y enlace al registro del propio proyecto. |
+| [Ejercicio 2 · Registro](Ejercicio2-Registro/) | `/` o `/registro` | Validación de contraseñas, aceptación de condiciones, creación de cuenta y acceso con el nuevo usuario. |
+| [Ejercicio 3 · Home y cierre de sesión](Ejercicio3-Home-Logout/) | `/` o `/login` | Login y registro, bienvenida personalizada en `/home` y cierre de sesión. |
 
-```sh
+## Arranque
+
+Desde la carpeta del ejercicio elegido, con PHP 8.2 o superior y Composer:
+
+```bash
 composer install
-php -S localhost:8000 -t public
+php -S 127.0.0.1:8000 -t public
 ```
 
-Abre http://localhost:8000 en el navegador.
+Si usas el archivo Composer de tu carpeta personal, instala con `php ~/composer.phar install`. Abre [http://127.0.0.1:8000](http://127.0.0.1:8000). Para ejecutar varios ejercicios a la vez, asigna un puerto distinto a cada servidor.
 
 | Usuario | Contraseña |
 | --- | --- |
-| admin | admin |
-| user25 | 2025 |
-| user56 | 2026 |
+| `admin` | `admin` |
+| `user25` | `2025` |
+| `user56` | `2026` |
 
-Desde el formulario de login puedes crear una cuenta nueva en `/registro`. Las cuentas registradas se guardan en `var/usuarios/` con un hash de la contraseña. El inicio de sesión dirige a `/home`. El botón **Cerrar sesión** invalida la sesión y vuelve a `/login`.
+Las cuentas nuevas se guardan en `var/usuarios/` del ejercicio que las creó. Las contraseñas de esas cuentas se almacenan como hashes.
