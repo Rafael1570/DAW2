@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} | Práctica 2</title>
+    <link rel="stylesheet" href="{{ app.request.basePath }}/styles.css">
+</head>
+<body>
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>
