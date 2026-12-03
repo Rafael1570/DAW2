@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXAMEN RA5 Y RA6</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/app.js" defer></script>
+  
+</head>
+
+<body>
+    <header>
+        <h1>ALIXAR GAMING</h1>
+        <p>Tu tienda de videojuegos</p>
+    </header>
+    <main>
+        <h2>Catálogo de videojuegos</h2>
+        <section id="catalogo">
+            <article class="tarjeta">
+                <img src="img/minecraft_portada.svg" alt="Minecraft">
+                <h3>Minecraft</h3>
+                <p>Aventura</p>
+                <button class="btn-carrito" data-nombre="Minecraft" data-imagen="img/minecraft_portada.svg">Añadir al
+                    carrito</button>
+            </article>
+            <article class="tarjeta">
+                <img src="img/rocket_portada.svg" alt="Rocket League">
+                <h3>Rocket League</h3>
+                <p>Deportes</p>
+                <button class="btn-carrito" data-nombre="Rocket League" data-imagen="img/rocket_portada.svg">Añadir al
+                    carrito</button>
+            </article>
+            <article class="tarjeta">
+                <img src="img/hogwarts_portada.svg" alt="Hogwarts Legacy">
+                <h3>Hogwarts Legacy</h3>
+                <p>Rol</p>
+                <button class="btn-carrito" data-nombre="Hogwarts Legacy" data-imagen="img/hogwarts_portada.svg">Añadir
+                    al carrito</button>
+            </article>
+        </section>
+        <div class="inferior">
+            <section id="vista-previa" class="panel">
+                <h2>Último videojuego añadido</h2>
+                <img id="imagen-vista" src="img/logo.svg" data-inicial="img/logo.svg" alt="Vista previa del videojuego">
+                <p id="nombre-vista">Añade un videojuego al carrito</p>
+            </section>
+            <section id="carrito" class="panel">
+                <div class="cabecera">
+                    <h2>Mi carrito</h2>
+                    <span class="total">Total: <span id="contador">1</span></span>
+                </div>
+                <p class="ayuda">Pulsa sobre un videojuego para eliminarlo.</p>
+                <ul id="lista-carrito">
+                    <li>Videojuego de muestra</li>
+                </ul>
+                <button id="btn-vaciar">Vaciar carrito</button>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>
