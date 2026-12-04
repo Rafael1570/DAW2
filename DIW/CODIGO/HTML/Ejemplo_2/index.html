@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de Inputs de Fecha y Hora</title>
+</head>
+<body>
+  <h2>Formulario de selección de fechas y horas</h2>
+  
+  <form action="/procesar" method="post">
+    
+    <!-- Fecha -->
+    <label for="fecha">Selecciona una fecha:</label>
+    <input type="date" id="fecha" name="fecha" required>
+    <br><br>
+    
+    <!-- Fecha y hora -->
+    <label for="fechaHora">Selecciona fecha y hora:</label>
+    <input type="datetime-local" id="fechaHora" name="fechaHora">
+    <br><br>
+    
+    <!-- Mes y año -->
+    <label for="mes">Selecciona mes y año:</label>
+    <input type="month" id="mes" name="mes">
+    <br><br>
+    
+    <!-- Hora -->
+    <label for="hora">Selecciona una hora:</label>
+    <input type="time" id="hora" name="hora">
+    <br><br>
+    
+    <!-- Semana -->
+    <label for="semana">Selecciona una semana:</label>
+    <input type="week" id="semana" name="semana">
+    <br><br>
+    
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>

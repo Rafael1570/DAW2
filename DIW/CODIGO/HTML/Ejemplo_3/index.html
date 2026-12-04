@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo reducido de listados</title>
+</head>
+<body>
+
+  <!-- SELECT con opciones -->
+  <label for="fruta">Fruta:</label>
+  <select id="fruta">
+    <option>Manzana</option>
+    <option>Banana</option>
+    <option>Naranja</option>
+  </select>
+ <br><br>
+
+  <!-- SELECT con optgroup -->
+  <label for="producto">Producto:</label>
+  <select id="producto">
+    <optgroup label="Bebidas">
+      <option>Agua</option>
+      <option>Café</option>
+    </optgroup>
+    <optgroup label="Snacks">
+      <option>Galletas</option>
+      <option>Frutos secos</option>
+    </optgroup>
+  </select>
+ <br><br>
+
+  <!-- SELECT con multiple -->
+  <label for="lenguajes">Lenguajes:</label>
+  <select id="lenguajes" multiple>
+    <option>HTML</option>
+    <option>CSS</option>
+    <option>JavaScript</option>
+  </select>
+ <br><br>
+ 
+  <!-- INPUT con datalist -->
+  <label for="busqueda">Buscar lenguaje:</label>
+  <input id="busqueda" list="listaLenguajes">
+  <datalist id="listaLenguajes">
+    <option value="HTML">
+    <option value="CSS">
+    <option value="JavaScript">
+    <option value="Python">
+  </datalist>
+
+</body>
+</html>

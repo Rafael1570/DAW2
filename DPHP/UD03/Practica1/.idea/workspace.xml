@@ -5,7 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dc5921d6-a5c4-42bf-a9b8-270433dcbde7" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.php" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.php.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.php.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.php.meta.json" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.php.meta.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.preload.php" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.preload.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.ser" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.ser" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.xml.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.xml.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.xml.meta.json" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainer.xml.meta.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainerDeprecations.log" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/App_KernelDevDebugContainerDeprecations.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/twig/83/8320731b61eb05127da9977a435661f9.php" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/twig/83/8320731b61eb05127da9977a435661f9.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/twig/a8/a803657417375df8613ba4e5c5cee182.php" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/twig/a8/a803657417375df8613ba4e5c5cee182.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_generating_routes.php.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_generating_routes.php.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_generating_routes.php.meta.json" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_generating_routes.php.meta.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_matching_routes.php.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_matching_routes.php.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_matching_routes.php.meta.json" beforeDir="false" afterPath="$PROJECT_DIR$/Ejercicio4-Contador/var/cache/dev/url_matching_routes.php.meta.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Practica2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Practica2/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -309,7 +326,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "/home/usuario-m/Documentos/DAW2/DPHP/UD03/Practica2",
+    "last_opened_file_path": "/home/usuario-m/Documentos/DAW2/DPHP/UD03/Practica3",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",

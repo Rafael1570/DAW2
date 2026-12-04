@@ -168,6 +168,6 @@ class __TwigTemplate_cbbd83072b8e5d372839fc739831c778 extends Template
     </main>
 </body>
 </html>
-", "base.html.twig", "/home/usuario-m/Documentos/DAW2/DPHP/UD03/formularios/Practica1/Ejercicio4-Contador/templates/base.html.twig");
+", "base.html.twig", "/home/usuario-m/Documentos/DAW2/DPHP/UD03/Practica1/Ejercicio4-Contador/templates/base.html.twig");
     }
 }

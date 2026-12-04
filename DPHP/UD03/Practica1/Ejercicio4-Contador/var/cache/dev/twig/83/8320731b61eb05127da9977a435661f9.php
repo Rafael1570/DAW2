@@ -156,6 +156,6 @@ class __TwigTemplate_52d07b46c70f0e4c1c8dbd551d94d22a extends Template
     {% endif %}
     <a class=\"boton\" href=\"{{ path(\x27app_contador_reiniciar\x27) }}\">Reiniciar contador</a>
 {% endblock %}
-", "contador.html.twig", "/home/usuario-m/Documentos/DAW2/DPHP/UD03/formularios/Practica1/Ejercicio4-Contador/templates/contador.html.twig");
+", "contador.html.twig", "/home/usuario-m/Documentos/DAW2/DPHP/UD03/Practica1/Ejercicio4-Contador/templates/contador.html.twig");
     }
 }
