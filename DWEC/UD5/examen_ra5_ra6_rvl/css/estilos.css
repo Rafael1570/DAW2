@@ -1,0 +1,270 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    color: #17283d;
+    background: #edf2f7;
+}
+
+.cabecera {
+    background: #14283e;
+    color: #fff;
+    padding: 21px max(5%, calc((100% - 1120px)/2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.marca {
+    font-weight: 850;
+    font-size: 22px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.marca span {
+    color: #64d9ca;
+}
+
+.marca-icono {
+    margin-right: 9px;
+}
+
+.etiqueta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #c4d6e5;
+}
+
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 40px 24px 24px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.sobrelinea {
+    color: #467084;
+    letter-spacing: 1.7px;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+h1 {
+    font-size: clamp(29px, 4vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -1.3px;
+}
+
+.intro p:last-child {
+    color: #586b80;
+    margin: 0;
+}
+
+.paneles {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #d5e0e9;
+    border-radius: 15px;
+    padding: 26px;
+    box-shadow: 0 6px 24px #17283d09;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    letter-spacing: -.5px;
+}
+
+.ayuda {
+    color: #586b80;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+.leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid #e3eaf0;
+    color: #52657a;
+    font-size: 12px;
+}
+
+.leyenda span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.leyenda i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #c6d3e0;
+}
+
+.leyenda .muestra-seleccionado {
+    background: #d79b24;
+}
+
+#miLista {
+    padding: 0;
+    list-style: none;
+    margin: 5px 0 24px;
+}
+
+#miLista li {
+    border: 1px solid #dce5ed;
+    border-left: 5px solid #b7c7d7;
+    background: #f7f9fc;
+    padding: 15px 16px;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+#miLista li::after {
+    content: "Sin selección";
+    font-size: 10px;
+    font-weight: 700;
+    color: #607387;
+}
+
+#miLista li.hover {
+    background: #e7efff;
+    border-color: #6b95d9;
+    color: #17488a;
+}
+
+#miLista li.seleccionado {
+    background: #fff3d4;
+    border-color: #d79b24;
+    color: #79500a;
+}
+
+#miLista li.seleccionado::after {
+    content: "Seleccionado";
+    color: #79500a;
+}
+
+button {
+    border: 1px solid #b52e42;
+    background: #b52e42;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background: #942136;
+}
+
+button:focus-visible {
+    outline: 3px solid #668bc5;
+    outline-offset: 3px;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acciones button {
+    flex: 1 1 170px;
+    width: auto;
+}
+
+#deseleccionarTodos {
+    background: #e7eff8;
+    border-color: #aac0d7;
+    color: #23466c;
+}
+
+#deseleccionarTodos:hover {
+    background: #d7e5f5;
+}
+
+#vistaPrevia {
+    margin: 22px 0 16px;
+    aspect-ratio: 1.22;
+    border: 1px dashed #c3d1df;
+    border-radius: 12px;
+    background: #f6f9fc;
+    display: grid;
+    place-items: center;
+    padding: 30px;
+}
+
+#imagenVista {
+    max-width: 78%;
+    max-height: 220px;
+    object-fit: contain;
+    width: 220px;
+    height: 220px;
+}
+
+#imagenVista:not([src]),
+#imagenVista[src=""] {
+    display: none;
+}
+
+.detalle .ayuda {
+    margin-bottom: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 0 0;
+    color: #607387;
+    font-size: 12px;
+}
+
+@media (max-width: 720px) {
+    .paneles {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 26px 15px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .etiqueta {
+        display: none;
+    }
+}

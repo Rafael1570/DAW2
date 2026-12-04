@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alixar Tech | Exámen RA5 y RA6</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/app.js" defer></script>
+
+</head>
+<body>
+    <header class="cabecera">
+        <div class="marca"><span class="marca-icono">&lt;/&gt;</span> ALIXAR<span>TECH</span></div>
+        <span class="etiqueta">DESARROLLO WEB</span>
+    </header>
+    <main>
+        <div class="intro">
+            <p class="sobrelinea">BIBLIOTECA / TECNOLOGÍAS</p>
+            <h1>Catálogo de tecnologías</h1>
+            <p>Organiza las tecnologías de tu espacio de trabajo.</p>
+        </div>
+        <div class="paneles">
+            <section class="panel catalogo">
+                <h2>Mis tecnologías</h2>
+                <p class="ayuda">Pulsa para seleccionar o deseleccionar. Haz doble clic para duplicar.</p>
+                <div class="leyenda"><span><i></i> Sin selección</span><span><i class="muestra-seleccionado"></i> Seleccionado</span></div>
+                <ul id="miLista">
+                    <li data-imagen="imagen1.png">JavaScript</li>
+                    <li data-imagen="imagen2.png">Angular</li>
+                    <li data-imagen="imagen3.png">CSS</li>
+                    <li data-imagen="imagen4.png">HTML</li>
+                    <li>Node.js (sin imagen)</li>
+                </ul>
+                <div class="acciones">
+                    <button id="deseleccionarTodos" type="button">Deseleccionar todos</button>
+                    <button id="eliminarSeleccionados" type="button">Eliminar seleccionados</button>
+                </div>
+            </section>
+            <section class="panel detalle">
+                <p class="sobrelinea">VISTA DE DETALLE</p>
+                <h2>Vista previa</h2>
+                <div id="vistaPrevia">
+                    <img id="imagenVista" src="" alt="Logotipo de la tecnología">
+                </div>
+                <p class="ayuda">Sitúa el ratón sobre una tecnología para ver su imagen.</p>
+            </section>
+        </div>
+        <footer>IES Alixar · Desarrollo de Aplicaciones Web</footer>
+    </main>
+</body>
+</html>
