@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block body %}
+    <h1>Iniciar sesión</h1>
+    {% for message in app.flashes('success') %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">Entrar</button>
+    {{ form_end(form) }}
+    <p><a href="{{ path('register') }}">Crear una cuenta</a></p>
+{% endblock %}

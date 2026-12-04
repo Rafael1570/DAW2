@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block body %}
+    <h1>¡Te damos la bienvenida, {{ user }}!</h1>
+    <form action="{{ path('logout') }}" method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('logout') }}">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+{% endblock %}

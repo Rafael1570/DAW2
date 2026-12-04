@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: #17243b;
+    background: #f0f4fa;
+}
+
+main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border: 1px solid #cdd7e5;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+h1 { margin: 0 0 1rem; line-height: 1.2; }
+
+#form > div { margin-bottom: .8rem; }
+label { font-weight: 600; }
+
+input:not([type="checkbox"]):not([type="hidden"]) {
+    display: block;
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 1px solid #8595aa;
+    border-radius: .35rem;
+    font: inherit;
+}
+
+button {
+    padding: .55rem 1rem;
+    border: 0;
+    border-radius: .35rem;
+    background: #184b9d;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+a { color: #184b9d; }
+ul { margin-block: .3rem; color: #9b2431; }
+[role="status"] { color: #146241; }
