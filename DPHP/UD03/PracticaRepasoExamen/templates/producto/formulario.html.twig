@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block body %}
+    <main>
+        <h1>{{ titulo }}</h1>
+
+        {% for mensaje in app.flashes('success') %}
+            <p role="status">{{ mensaje }}</p>
+        {% endfor %}
+
+        {{ form_start(formulario) }}
+            {{ form_errors(formulario) }}
+            {{ form_row(formulario.nombre) }}
+            {{ form_row(formulario.stock) }}
+            <button type="submit">Guardar</button>
+        {{ form_end(formulario) }}
+    </main>
+{% endblock %}
