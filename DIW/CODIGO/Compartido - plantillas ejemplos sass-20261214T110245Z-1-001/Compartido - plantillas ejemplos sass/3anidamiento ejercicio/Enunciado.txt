@@ -1,0 +1,8 @@
+Tienes la hoja de estilos de una barra de navegación escrita en CSS tradicional. Como ves, el selector .navbar se repite constantemente en cada regla.
+
+Tu tarea:
+
+1   Convierte este archivo CSS a sintaxis SCSS.
+2   Utiliza el anidamiento para agrupar todos los elementos internos (ul, li, a, .btn-login) dentro de .navbar.
+3   Utiliza el selector padre (&) para integrar las pseudoclases (:hover) y la clase .active dentro de su enlace correspondiente.
+4   Compila el resultado y comprueba que el CSS generado es idéntico al original.

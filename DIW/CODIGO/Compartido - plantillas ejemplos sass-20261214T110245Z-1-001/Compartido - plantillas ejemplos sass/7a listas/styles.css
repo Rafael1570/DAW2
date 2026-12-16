@@ -1,0 +1,23 @@
+.demo-length::before {
+  content: "Longitud de $colores = 3";
+}
+
+.demo-nth::before {
+  content: "nth($colores, 2) = green";
+}
+
+.demo-set-nth::before {
+  content: "set-nth($colores, 2, yellow) = red, yellow, blue";
+}
+
+.demo-join::before {
+  content: "join($colores, $numeros) = red, green, blue, 10, 20, 30, 40";
+}
+
+.demo-append::before {
+  content: "append($colores, purple) = red, green, blue, purple";
+}
+
+.demo-index::before {
+  content: "index($colores, blue) = 3";
+}/*# sourceMappingURL=styles.css.map */

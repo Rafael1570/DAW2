@@ -1,0 +1,7 @@
+Objetivo: Crear tres clases .caja-1, .caja-2, .caja-3 con un bucle.
+
+Si el número es 1, el fondo será rojo.
+Si es 2, el fondo será verde.
+Si es 3, el fondo será azul.
+
+Importante: Para este ejercicio crear primero el bucle, y dentro de este, aplicar el condicional

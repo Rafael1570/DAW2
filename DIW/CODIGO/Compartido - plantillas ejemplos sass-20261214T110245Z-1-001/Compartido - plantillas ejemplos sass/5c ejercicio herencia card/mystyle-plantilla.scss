@@ -1,0 +1,25 @@
+// Estilo base para todas las tarjetas
+%card-base {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+// Tarjeta informativa
+.card-info {
+
+}
+
+// Tarjeta de advertencia
+.card-warning {
+
+}
+
+// Tarjeta de éxito
+.card-success {
+
+}
+

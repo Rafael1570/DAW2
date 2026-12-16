@@ -1,0 +1,33 @@
+
+// Estilo base para todos los botones
+%boton-base {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+// Botón primario
+.btn-primario {
+//COMPLETAR. Color azul
+  @extend %boton-base;
+  background-color: #3498db;
+}
+
+// Botón secundario
+.btn-secundario {
+//COMPLETAR. Color verde
+}
+
+// Botón redondo
+.btn-redondo {
+//COMPLETAR. Color rojo y borde redondado
+
+}
+

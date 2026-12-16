@@ -1,0 +1,33 @@
+// Ejemplo de funciones numéricas en Sass
+
+$numero1: -15.7;
+$numero2: 8.3;
+$numero3: 42;
+
+.demo-abs::before {
+  content: "abs(-15.7) = #{abs($numero1)}";
+}
+
+.demo-round::before {
+  content: "round(8.3) = #{round($numero2)}";
+}
+
+.demo-ceil::before {
+  content: "ceil(8.3) = #{ceil($numero2)}";
+}
+
+.demo-floor::before {
+  content: "floor(8.3) = #{floor($numero2)}";
+}
+
+.demo-min::before {
+  content: "min(-15.7, 8.3, 42) = #{min($numero1, $numero2, $numero3)}";
+}
+
+.demo-max::before {
+  content: "max(-15.7, 8.3, 42) = #{max($numero1, $numero2, $numero3)}";
+}
+
+.demo-random::before {
+  content: "random(10) = #{random(10)}"; // número aleatorio entre 1 y 10
+}

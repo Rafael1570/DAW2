@@ -1,0 +1,40 @@
+@charset "UTF-8";
+/* @import nos facilita organizar los estilos en varios ficheros */
+footer, nav { /* podemos jerarquizar los estilos y agruparlos, esto sólo con css no se podría hacer. Observa el css que genara*/ }
+footer p, nav p {
+  background-color: yellow;
+  color: red;
+  height: 100px; /* Con scss podemos operar con valores e incluso usar variables*/
+}
+footer p:hover, nav p:hover {
+  background-color: gray;
+}
+footer a:link, nav a:link {
+  color: green;
+}
+footer a:visited, nav a:visited {
+  color: orange;
+}
+
+/* mixin nos permite usar funciones que reciben usar parámetros. Aquí el color negro se usa por defecto */
+body {
+  font-family: Helvetica, sans-serif; /*uso de variables*/
+  font-size: 12px;
+  color: lightblue;
+}
+
+/* Ejemplos de uso de llamada a un mixin que permite por parámetro establecer uno o varios estilo */
+p {
+  background-color: green;
+  font-size: 24px;
+}
+
+h3 {
+  background-color: darkblue;
+  font-size: 24px;
+}
+
+/* Ejemplo de uso de extend para reutilizar  estilos */
+nav p {
+  height: 40px;
+}/*# sourceMappingURL=mystyle.css.map */

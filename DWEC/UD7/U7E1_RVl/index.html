@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElCorteEspañol | Catálogo de productos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+     <script src="js/productos.js" defer></script>
+</head>
+<body>
+    <header class="cabecera">
+        <div class="ancho marca"><span class="logotipo" aria-hidden="true">EC</span><div><span class="nombre">ElCorteEspañol</span><span class="submarca">HIPERMERCADO</span></div></div>
+    </header>
+    <main class="ancho">
+        <section class="presentacion">
+            <p class="etiqueta">CATÁLOGO ONLINE</p>
+            <h1>Descubre nuestros productos</h1>
+            <p>Consulta los artículos disponibles y descubre sus características.</p>
+        </section>
+        <section class="panel" aria-labelledby="titulo-catalogo">
+            <div class="barra">
+                <div><h2 id="titulo-catalogo">Listado de productos</h2><p>Consulta el catálogo actualizado.</p></div>
+                <div class="acciones">
+                    <button id="cargar" type="button">Cargar productos</button>
+                    <button id="limpiar" type="button">Limpiar tabla</button>
+                </div>
+            </div>
+            <div id="mensaje" role="status" aria-live="polite"></div>
+            <div class="tabla-contenedor">
+                <table id="tabla-productos">
+                    <thead>
+                        <tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Descripción</th><th scope="col">Precio</th><th scope="col">Categoría</th><th scope="col">Imagen</th></tr>
+                    </thead>
+                    <tbody id="productos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="ancho">ElCorteEspañol · Catálogo de demostración</footer>
+   
+</body>
+</html>

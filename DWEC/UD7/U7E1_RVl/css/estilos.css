@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6f4;
+    color: #23332d;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.ancho {
+    width: min(94%, 1440px);
+    margin-inline: auto;
+}
+
+.cabecera {
+    background: #104b36;
+    color: white;
+    border-bottom: 4px solid #9dbd86;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 20px;
+}
+
+.logotipo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #d5e8ce;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nombre {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: -.5px;
+}
+
+.submarca {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #d3e4ce;
+}
+
+.presentacion {
+    padding: 38px 0 25px;
+}
+
+.etiqueta {
+    color: #266d4f;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin: 7px 0;
+    line-height: 1.2;
+}
+
+.presentacion>p:last-child,
+.barra p {
+    color: #63726a;
+    margin: 4px 0;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px #143b2410;
+}
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    font: inherit;
+    font-weight: bold;
+    padding: 10px 18px;
+    border: 1px solid #146744;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#cargar {
+    background: #146744;
+    color: white;
+}
+
+#limpiar {
+    background: white;
+    color: #146744;
+}
+
+#cargar:hover {
+    background: #0e4e33;
+}
+
+#limpiar:hover {
+    background: #edf6ef;
+}
+
+button:focus-visible {
+    outline: 3px solid #8eae55;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#mensaje {
+    margin-bottom: 16px;
+    min-height: 0;
+}
+
+#mensaje:empty {
+    display: none;
+}
+
+#mensaje:not(:empty) {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #eef2f5;
+    color: #34495c;
+    border: 1px solid #d9e3eb;
+}
+
+#mensaje.exito {
+    background: #e6f4e9;
+    color: #18552d;
+    border-color: #b7dfc1;
+}
+
+#mensaje.error {
+    background: #fcecec;
+    color: #922b32;
+    border-color: #efc5c8;
+}
+
+#mensaje.cargando {
+    background: #eef4fc;
+    color: #234f87;
+    border-color: #c9dbf2;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background: #174e38;
+    color: white;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 15px 12px;
+}
+
+td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e6ece8;
+    overflow-wrap: anywhere;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:nth-of-type(even) {
+    background: #f6f9f7;
+}
+
+tbody tr:hover {
+    background: #eef6ee;
+}
+
+td:nth-of-type(1) {
+    width: 6%;
+    color: #64736a;
+}
+
+td:nth-of-type(2) {
+    width: 23%;
+    font-weight: bold;
+}
+
+td:nth-of-type(3) {
+    width: 36%;
+    color: #4a5851;
+}
+
+td:nth-of-type(4) {
+    width: 10%;
+    font-weight: bold;
+    color: #146744;
+    white-space: nowrap;
+}
+
+td:nth-of-type(5) {
+    width: 13%;
+}
+
+td:nth-of-type(6) {
+    width: 12%;
+    text-align: center;
+}
+
+td img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    background: white;
+    border: 1px solid #e1e8e3;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+footer {
+    padding: 25px 0;
+    font-size: 12px;
+    color: #65756a;
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 14px;
+    }
+
+    .presentacion {
+        padding-top: 24px;
+    }
+}

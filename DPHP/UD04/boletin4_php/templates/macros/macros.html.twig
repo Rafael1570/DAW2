@@ -1,0 +1,7 @@
+{% macro revisionStock(stock) %}
+    {% if stock == 0 %}
+        <span>Agotado</span>
+    {% else %}
+        <span>{{ stock }}</span>
+    {% endif %}
+{% endmacro %}

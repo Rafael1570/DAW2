@@ -1,0 +1,26 @@
+
+@mixin boton($color: #3498db, $radius: 4px) {
+  background-color:   //COMPLETAR
+  border: none;
+  border-radius:   //COMPLETAR
+  color: #fff;
+  padding: 5px 20px;
+  cursor: pointer;
+  font-size: 16px;
+
+}
+
+// Uso del mixin en diferentes botones
+.btn-primario {
+  //COMPLETAR
+  @mixin
+  color: #3498db;
+}
+
+.btn-secundario {
+    //COMPLETAR
+}
+
+.btn-redondo {
+  //COMPLETAR
+}

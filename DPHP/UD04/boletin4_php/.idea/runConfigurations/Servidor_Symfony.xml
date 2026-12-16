@@ -1,0 +1,5 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Servidor Symfony (localhost:8000)" type="PhpBuiltInWebServerConfigurationType" factoryName="PHP Built-in Web Server" document_root="$PROJECT_DIR$/public" host="localhost" port="8000">
+    <method v="2" />
+  </configuration>
+</component>

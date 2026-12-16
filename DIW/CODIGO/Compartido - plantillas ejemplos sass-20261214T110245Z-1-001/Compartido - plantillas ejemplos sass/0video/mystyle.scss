@@ -1,0 +1,37 @@
+
+/* @import nos facilita organizar los estilos en varios ficheros */
+
+@import "./variables";
+@import "./footer";
+
+/* mixin nos permite usar funciones que reciben usar parámetros. Aquí el color negro se usa por defecto */
+@mixin bg-color($color:black){
+  background-color: $color;
+    font-size: $myBackgroundFontSize;
+}
+
+body {
+  font-family: $myFont; /*uso de variables*/
+  font-size: $myFontSize;
+  color: $footer-color; 
+
+}
+
+/* Ejemplos de uso de llamada a un mixin que permite por parámetro establecer uno o varios estilo */
+p { 
+    @include bg-color( $primary-color);
+  }
+
+h3 {
+    @include bg-color( $secondary-color);
+  }
+
+  /* Ejemplo de uso de extend para reutilizar  estilos */
+nav {
+  @extend footer;
+  p {height:40px;}
+}
+
+
+                    
+

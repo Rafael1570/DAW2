@@ -1,0 +1,21 @@
+
+// Definición del mixin
+@mixin texto-estilo($size: 16px, $weight: normal, $color: #9b0a0a) {
+  font-size: $size;
+  font-weight: $weight;
+  color: $color;
+  font-family: Arial, sans-serif;
+}
+
+// Uso del mixin en diferentes textos
+.titulo {
+  // COMPLETAR. Argumentos: 24px, bold, #000
+}
+
+.subtitulo {
+  // COMPLETAR. Argumentos: 20px, normal, #666
+}
+
+.parrafo {
+    // COMPLETAR. Argumentos: ninguno
+}

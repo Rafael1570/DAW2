@@ -1,0 +1,27 @@
+
+$myFont: Helvetica, sans-serif;
+$myColor: rgb(255, 0, 30) ;
+$myFontSize: 18px;
+$myWidth: 680px;
+
+body {
+  font-family: $myFont;
+  font-size: $myFontSize;
+  color: $myColor;
+}
+
+h1 {
+  $myColor: green;
+  color: $myColor;
+}
+
+p {
+  color: $myColor;
+}
+
+#container {
+  width: $myWidth;
+}
+
+                    
+

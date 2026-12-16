@@ -1,0 +1,15 @@
+footer{ /* podemos jerarquizar los estilos y agruparlos, esto sólo con css no se podría hacer. Observa el css que genara*/
+  p {
+    background-color: yellow;
+    color: $myColor;
+    height: 50px*2; /* Con scss podemos operar con valores e incluso usar variables*/
+
+    &:hover{
+      background-color:gray;
+    }
+  }
+  a{
+    &:link{color:$primary-color}
+    &:visited{color:orange}
+  }
+}

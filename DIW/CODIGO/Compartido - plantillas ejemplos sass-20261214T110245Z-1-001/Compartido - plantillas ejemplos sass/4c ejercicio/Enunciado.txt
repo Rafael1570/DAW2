@@ -1,0 +1,15 @@
+Define un mixin llamado texto-estilo que acepte:
+
+$size (tamaño de fuente, por defecto 16px)
+
+$weight (peso de fuente, por defecto normal)
+
+$color (color del texto, por defecto #333)
+
+Usa ese mixin en tres clases distintas:
+
+.titulo → con tamaño grande y negrita.
+
+.subtitulo → con tamaño medio y color gris.
+
+.parrafo → con valores por defecto.

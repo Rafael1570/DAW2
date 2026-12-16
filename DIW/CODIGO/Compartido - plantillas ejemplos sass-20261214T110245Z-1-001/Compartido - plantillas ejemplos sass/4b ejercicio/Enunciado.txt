@@ -1,0 +1,13 @@
+Define un mixin llamado boton que acepte 2 parámetros:
+
+$color (color de fondo, por defecto #3498db)
+
+$radius (radio de borde, por defecto 4px)
+
+Usa ese mixin en tres clases distintas:
+
+.btn-primario → con valores por defecto.
+
+.btn-secundario → con color personalizado.
+
+.btn-redondo → con color y radio personalizados.

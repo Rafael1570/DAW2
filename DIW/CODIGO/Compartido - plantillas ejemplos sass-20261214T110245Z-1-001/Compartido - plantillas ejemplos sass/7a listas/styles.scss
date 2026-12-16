@@ -1,0 +1,28 @@
+// Ejemplo de funciones de listas en Sass
+
+$colores: red, green, blue;
+$numeros: 10, 20, 30, 40;
+
+.demo-length::before {
+  content: "Longitud de $colores = #{length($colores)}";
+}
+
+.demo-nth::before {
+  content: "nth($colores, 2) = #{nth($colores, 2)}"; // segundo elemento
+}
+
+.demo-set-nth::before {
+  content: "set-nth($colores, 2, yellow) = #{set-nth($colores, 2, yellow)}";
+}
+
+.demo-join::before {
+  content: "join($colores, $numeros) = #{join($colores, $numeros)}";
+}
+
+.demo-append::before {
+  content: "append($colores, purple) = #{append($colores, purple)}";
+}
+
+.demo-index::before {
+  content: "index($colores, blue) = #{index($colores, blue)}"; // posición de 'blue'
+}

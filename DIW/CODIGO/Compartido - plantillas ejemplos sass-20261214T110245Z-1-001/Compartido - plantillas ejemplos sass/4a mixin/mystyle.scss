@@ -1,0 +1,46 @@
+@mixin important-text {
+  color: red;
+  font-size: 25px;
+  font-weight: bold;
+  border: 1px solid blue;
+}
+
+@mixin special-border {
+  border: 2px dashed rgb(231, 122, 6);
+}
+
+@mixin special-text {
+  @include important-text;
+  @include special-border; //redefine el borde definido en important-text
+}
+
+/* Define mixin with two arguments */
+@mixin bordered($color, $width) {
+  border: $width solid $color;
+}
+
+.danger {
+  @include important-text;
+  background-color: rgb(245, 245, 76);
+}
+
+.special {
+  @include special-text;
+}
+
+.myArticle {
+  @include bordered(blue, 1px); // Call mixin with two values
+}
+
+.myNotes {
+  @include bordered(rgb(32, 202, 10), 2px); // Call mixin with two values
+}
+
+/* argumento con valor por defecto */
+@mixin texto-color($color: #9c099a) {
+  color: $color;
+}
+
+.titulo {
+  @include texto-color(#0055ff); // aplicará color: #0055ff. Si no enviamos argumento, aplicará #9c099a (valor por defecto)
+}

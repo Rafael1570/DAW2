@@ -1,0 +1,6 @@
+$base-color: #e74c3c;
+
+.alert {
+  background-color: lighten($base-color, 20%);
+  border: 2px solid darken($base-color, 10%);
+}

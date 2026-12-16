@@ -1,0 +1,27 @@
+.demo-abs::before {
+  content: "abs(-15.7) = 15.7";
+}
+
+.demo-round::before {
+  content: "round(8.3) = 8";
+}
+
+.demo-ceil::before {
+  content: "ceil(8.3) = 9";
+}
+
+.demo-floor::before {
+  content: "floor(8.3) = 8";
+}
+
+.demo-min::before {
+  content: "min(-15.7, 8.3, 42) = -15.7";
+}
+
+.demo-max::before {
+  content: "max(-15.7, 8.3, 42) = 42";
+}
+
+.demo-random::before {
+  content: "random(10) = 9";
+}/*# sourceMappingURL=styles.css.map */

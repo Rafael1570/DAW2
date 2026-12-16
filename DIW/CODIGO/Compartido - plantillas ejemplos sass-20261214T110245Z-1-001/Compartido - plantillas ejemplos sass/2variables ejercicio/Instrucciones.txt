@@ -1,0 +1,7 @@
+1. Analiza el siguiente código CSS/SCSS, identifica todos los valores que se repiten 
+(colores, tipografías, tamaños, radios de borde y sombras) y sustitúyelos por variables
+ bien nombradas en la parte superior del archivo.
+
+ 2. Cambiar la identidad visual completa de la tarjeta (por ejemplo, de azul corporativo a un
+ tema verde o modo oscuro) modificando únicamente los valores de las variables en la parte superior,
+  para comprobar en tiempo real la utilidad de Sass.
