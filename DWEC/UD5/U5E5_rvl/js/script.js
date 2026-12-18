@@ -1,11 +1,36 @@
 
-// APARTADO C: añade aquí el código necesario para:
-// 1. Mostrar la fecha seleccionada en #resultadoFecha.
-// 2. Mostrar el color seleccionado en #resultadoColor.
-// 3. Mostrar el valor del deslizador en #resultadoTamano y
-//    cambiar el tamaño de #textoMuestra (en píxeles).
-// Utiliza querySelector, addEventListener y manejadores separados.
+const fecha = document.querySelector("#fecha");
+const color = document.querySelector("#color");
+const tamano = document.querySelector("#tamano");
+const resultadoFecha = document.querySelector("#resultadoFecha");
+const resultadoColor = document.querySelector("#resultadoColor");
+const resultadoTamano = document.querySelector("#resultadoTamano");
+const textoMuestra = document.querySelector("#textoMuestra");
+const boton = document.querySelector("#abrirCalendario");
 
-// APARTADO D: después de añadir el botón en index.html,
-// incorpora aquí la comprobación de disponibilidad de showPicker().
-// Si no existe, coloca el foco en el campo de fecha.
+fecha.addEventListener("change", actualizarFecha);
+color.addEventListener("input", actualizarColor);
+tamano.addEventListener("input", actualizarTamano);
+boton.addEventListener("click", abrirCalendario);
+
+function actualizarFecha() {
+    resultadoFecha.textContent = fecha.value || "Sin seleccionar";
+}
+
+function actualizarColor() {
+    resultadoColor.textContent = color.value;
+}
+
+function actualizarTamano() {
+    const pixeles = `${tamano.value} px`;
+    resultadoTamano.textContent = pixeles;
+    textoMuestra.style.fontSize = `${tamano.value}px`;
+}
+
+function abrirCalendario() {
+    if (typeof fecha.showPicker === "function") {
+        fecha.showPicker();
+    } else {
+        fecha.focus();
+    }
+}
