@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Añadir libro · Biblioteca personal{% endblock %}
+
+{% block body %}
+    <h1>Añadir libro</h1>
+
+    <div class="panel">
+        {{ form_start(formulario) }}
+            {{ form_errors(formulario) }}
+            {{ form_row(formulario.titulo) }}
+            {{ form_row(formulario.autor) }}
+            <div class="acciones">
+                <button class="boton" type="submit">Guardar libro</button>
+                <a href="{{ path('libro_listar') }}">Cancelar</a>
+            </div>
+        {{ form_end(formulario) }}
+    </div>
+{% endblock %}

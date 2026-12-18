@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mis libros · Biblioteca personal{% endblock %}
+
+{% block body %}
+    <h1>Mis libros</h1>
+
+    {% for mensaje in app.flashes('exito') %}
+        <p class="aviso" role="status">{{ mensaje }}</p>
+    {% endfor %}
+
+    {% if libros is empty %}
+        <div class="panel">
+            <p>Todavía no has añadido ningún libro.</p>
+            <a class="boton" href="{{ path('libro_nuevo') }}">Añadir mi primer libro</a>
+        </div>
+    {% else %}
+        <div class="panel tabla">
+            <table aria-label="Mis libros">
+                <thead>
+                    <tr>
+                        <th scope="col">Título</th>
+                        <th scope="col">Autor o autora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                        <tr>
+                            <th scope="row">{{ libro.titulo }}</th>
+                            <td>{{ libro.autor }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

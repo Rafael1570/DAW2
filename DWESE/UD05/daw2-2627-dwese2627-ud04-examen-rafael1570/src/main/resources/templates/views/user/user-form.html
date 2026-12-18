@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.user-form.title})}"></head>
+<body class="d-flex flex-column h-100">
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+        <h1 th:text="${user.id == null} ? #{msg.user-form.add} : #{msg.user-form.edit}"></h1>
+
+        <form th:action="@{/users/save}" th:object="${user}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" type="email" th:field="*{email}" class="form-control" maxlength="100" required
+                       th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'">
+                <div class="invalid-feedback" th:errors="*{email}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label" th:text="#{msg.user-form.password}"></label>
+                <input id="password" type="password" th:field="*{password}" class="form-control"
+                       autocomplete="new-password" maxlength="72" th:required="${user.id == null}"
+                       th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'">
+                <div class="form-text" th:if="${user.id != null}" th:text="#{msg.user-form.password.keep}"></div>
+                <div class="invalid-feedback" th:errors="*{password}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="githubId" class="form-label" th:text="#{msg.user-list.githubId}"></label>
+                <input id="githubId" type="number" min="1" th:field="*{githubId}" class="form-control"
+                       th:classappend="${#fields.hasErrors('githubId')} ? ' is-invalid'">
+                <div class="form-text" th:text="#{msg.user-form.githubId.help}"></div>
+                <div class="invalid-feedback" th:errors="*{githubId}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="roleIds" class="form-label" th:text="#{msg.user-list.roles}"></label>
+                <select id="roleIds" multiple th:field="*{roleIds}" class="form-select"
+                        th:classappend="${#fields.hasErrors('roleIds')} ? ' is-invalid'">
+                    <option th:each="role : ${allRoles}" th:value="${role.id}"
+                            th:text="${role.displayName + ' (' + role.name + ')'}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{roleIds}"></div>
+            </div>
+
+            <div class="form-check mb-3">
+                <input id="active" type="checkbox" th:field="*{active}" class="form-check-input">
+                <label for="active" class="form-check-label" th:text="#{msg.user-list.active}"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" th:text="#{msg.user-form.save}"></button>
+            <a th:href="@{/users}" class="btn btn-secondary" th:text="#{msg.user-form.back}"></a>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

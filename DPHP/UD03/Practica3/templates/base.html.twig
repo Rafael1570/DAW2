@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Biblioteca personal{% endblock %}</title>
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    </head>
+    <body>
+        <header class="cabecera">
+            <div class="contenedor barra">
+                <a class="marca" href="{{ path('libro_listar') }}">Biblioteca personal</a>
+                <nav aria-label="Navegación principal">
+                    <a href="{{ path('libro_listar') }}" {% if app.current_route == 'libro_listar' %}aria-current="page"{% endif %}>Mis libros</a>
+                    <a href="{{ path('libro_nuevo') }}" {% if app.current_route == 'libro_nuevo' %}aria-current="page"{% endif %}>Añadir libro</a>
+                </nav>
+            </div>
+        </header>
+        <main class="contenedor">
+            {% block body %}{% endblock %}
+        </main>
+    </body>
+</html>

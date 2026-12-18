@@ -1,0 +1,144 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #23332d;
+    background: #f5f4ed;
+    line-height: 1.5;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    color: #235d46;
+    text-underline-offset: 0.2em;
+}
+
+.contenedor {
+    width: min(100% - 2rem, 52rem);
+    margin-inline: auto;
+}
+
+.cabecera {
+    background: #fff;
+    border-bottom: 1px solid #dcded5;
+}
+
+.barra, nav, .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.barra {
+    justify-content: space-between;
+    padding-block: 1rem;
+}
+
+.marca {
+    color: inherit;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+nav [aria-current="page"] {
+    font-weight: 700;
+}
+
+main {
+    padding-block: 2rem 3rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.panel {
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #dcded5;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.panel p:first-child {
+    margin-top: 0;
+}
+
+.aviso {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: #214e3b;
+    background: #dceee2;
+}
+
+form {
+    max-width: 32rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 650;
+}
+
+input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #86968d;
+    border-radius: 0.375rem;
+    color: inherit;
+    font: inherit;
+}
+
+form ul {
+    margin: 0.25rem 0;
+    padding-left: 1.25rem;
+    color: #a3292d;
+}
+
+.acciones {
+    margin-top: 0.5rem;
+}
+
+.boton {
+    display: inline-block;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 0.375rem;
+    color: #fff;
+    background: #235d46;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #184531;
+}
+
+.tabla {
+    padding: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+tbody tr {
+    border-top: 1px solid #dcded5;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.role-list.title})}"></head>
+<body class="d-flex flex-column h-100">
+<header th:replace="fragments/header :: header"></header>
+
+<main class="list-page">
+    <div class="list-card">
+        <h1 th:text="#{msg.role-list.title}"></h1>
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{msg.role-list.name}"></th>
+                <th th:text="#{msg.role-list.displayName}"></th>
+                <th th:text="#{msg.role-list.users}"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="role : ${roles}">
+                <td th:text="${role.id}"></td>
+                <td th:text="${role.name}"></td>
+                <td th:text="${role.displayName}"></td>
+                <td th:text="${role.userCount}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/users}" class="btn btn-secondary" th:text="#{msg.user-form.back}"></a>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

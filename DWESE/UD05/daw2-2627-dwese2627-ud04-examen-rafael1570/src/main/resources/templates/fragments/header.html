@@ -1,0 +1,76 @@
+<header th:fragment="header" class="border-bottom bg-light" xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/images/logo.svg}" alt="Ticket Logger" width="40" height="32" class="me-2">
+                <span class="fw-semibold text-primary">Ticket Logger</span>
+            </a>
+
+            <!-- Botón hamburguesa -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Contenido colapsable -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <!-- Menú principal -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" th:href="@{/}">Inicio</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'MANAGER')">
+                        <a class="nav-link" th:href="@{/regions}">Comunidades Autónomas</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('MANAGER')">
+                        <a class="nav-link" th:href="@{/provinces}">Provincias</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link" th:href="@{/users}" th:text="#{msg.user-list.title}">Usuarios</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('USER')" th:if="${!@environment.matchesProfiles('memory')}">
+                        <a class="nav-link" th:href="@{/profile}" th:text="#{msg.profile.title}">Mi perfil</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="small" sec:authorize="isAuthenticated()">
+                        <span class="text-secondary" th:text="#{spring.security.ui.welcome}">Bienvenido,</span>
+                        <span class="fw-semibold text-primary" sec:authentication="name"></span>
+                    </div>
+
+                    <!-- Selector de idioma -->
+                    <form method="get" th:action="@{${languagePath ?: '/'}}">
+                        <label for="langSelect" class="visually-hidden" th:text="#{spring.security.ui.language}">Idioma</label>
+                        <select id="langSelect" name="lang" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="es" th:selected="${#locale.language == 'es'}">Español</option>
+                            <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+                        </select>
+                    </form>
+
+                    <a class="btn btn-primary btn-sm" th:href="@{/login}" sec:authorize="isAnonymous()"
+                       th:text="#{spring.security.ui.login.title}">Iniciar sesión</a>
+                    <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+                        <button class="btn btn-outline-primary btn-sm" type="submit"
+                                th:text="#{spring.security.ui.logout}">Cerrar sesión</button>
+                    </form>
+
+                    <th:block th:with="canEditProfile=${!@environment.matchesProfiles('memory')
+                              and #authentication != null and #authentication.authorities.![authority].contains('ROLE_USER')}">
+                        <a th:if="${canEditProfile}" class="d-inline-flex rounded-circle"
+                           th:href="@{/profile}" th:aria-label="#{msg.profile.title}">
+                            <img class="rounded-circle object-fit-cover border" th:src="@{/profile/photo}"
+                                 alt="" width="34" height="34">
+                        </a>
+                        <img th:unless="${canEditProfile}" class="rounded-circle object-fit-cover border"
+                             th:src="@{/images/default-profile.png}" alt="" width="34" height="34">
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/head :: head(#{msg.title} + ' - ' + #{msg.profile.title})}"></head>
+
+<body class="d-flex flex-column h-100">
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="form-page">
+    <div class="form-card">
+        <h1 th:text="#{msg.profile.title}">Mi perfil</h1>
+        <div th:if="${profileSaved}" class="alert alert-success" role="status"
+             th:text="#{msg.profile.saved}"></div>
+        <div th:if="${profilePhotoSaved}" class="alert alert-success" role="status"
+             th:text="#{msg.profile.photo.saved}"></div>
+        <div th:if="${profilePhotoInvalid}" class="alert alert-danger" role="alert"
+             th:text="#{msg.profile.photo.invalid}"></div>
+
+        <form class="mb-4" th:action="@{/profile/photo}" method="post" enctype="multipart/form-data">
+            <img class="rounded-circle object-fit-cover mb-3" th:src="@{/profile/photo}"
+                 th:alt="#{msg.profile.photo}" width="112" height="112">
+            <label for="profilePhoto" class="form-label d-block" th:text="#{msg.profile.photo}">Foto de perfil</label>
+            <input id="profilePhoto" name="photo" type="file" class="form-control"
+                   accept="image/jpeg,image/png" aria-describedby="profilePhotoHelp" required>
+            <div id="profilePhotoHelp" class="form-text" th:text="#{msg.profile.photo.help}"></div>
+            <button type="submit" class="btn btn-outline-primary mt-2"
+                    th:text="#{msg.profile.photo.submit}">Cambiar foto</button>
+        </form>
+
+        <form th:action="@{/profile}" th:object="${profile}" method="post">
+            <div class="mb-3">
+                <label for="firstName" class="form-label" th:text="#{msg.profile.firstName}">Nombre</label>
+                <input type="text" th:field="*{firstName}" class="form-control" maxlength="100" autocomplete="given-name">
+                <div class="text-danger" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="lastName" class="form-label" th:text="#{msg.profile.lastName}">Apellidos</label>
+                <input type="text" th:field="*{lastName}" class="form-control" maxlength="100" autocomplete="family-name">
+                <div class="text-danger" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="phoneNumber" class="form-label" th:text="#{msg.profile.phoneNumber}">Teléfono</label>
+                <input type="tel" th:field="*{phoneNumber}" class="form-control" maxlength="30" autocomplete="tel">
+                <div class="text-danger" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="bio" class="form-label" th:text="#{msg.profile.bio}">Biografía</label>
+                <textarea th:field="*{bio}" class="form-control" rows="3" maxlength="500"></textarea>
+                <div class="text-danger" th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="locale" class="form-label" th:text="#{msg.profile.locale}">Idioma preferido</label>
+                <select th:field="*{locale}" class="form-select">
+                    <option value="" th:text="#{msg.profile.locale.default}">Sin preferencia</option>
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                </select>
+                <div class="text-danger" th:if="${#fields.hasErrors('locale')}" th:errors="*{locale}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" th:text="#{msg.profile.submit}">Guardar cambios</button>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>
