@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title> UD7 · Entregable 3 | Envío POST </title>
+  <link href="css/estilos.css" rel="stylesheet"/>
+  <script defer="" src="js/monumentos.js">
+  </script>
+ </head>
+ <body>
+  <header class="cabecera">
+   <div class="ancho">
+   
+    <h1>
+     Andalucía Interactiva
+    </h1>
+    <p>
+     UD7 · Entregable 3 · Registro de monumentos mediante POST
+    </p>
+   </div>
+  </header>
+  <main class="ancho">
+   <div class="intro">
+    <h2>
+     Dos formas de enviar datos
+    </h2>
+    
+   </div>
+   <div class="formularios">
+    <section class="panel">
+     <p class="numero">
+      01 / JSON
+     </p>
+     <h2>
+      Alta sin imagen
+     </h2>
+     <p>
+      Envío de datos en formato JSON.
+     </p>
+     <form id="formularioJSON" method="post">
+      <fieldset>
+       <div class="campos alta">
+        <label class="completo">
+         Nombre
+         <input id="json-nombre" name="nombre" required="" type="text"/>
+        </label>
+        <label>
+         Provincia
+         <select id="json-provincia" name="provincia" required="">
+          <option value="">
+           Selecciona una opción
+          </option>
+          <option value="Almería">
+           Almería
+          </option>
+          <option value="Cádiz">
+           Cádiz
+          </option>
+          <option value="Córdoba">
+           Córdoba
+          </option>
+          <option value="Granada">
+           Granada
+          </option>
+          <option value="Huelva">
+           Huelva
+          </option>
+          <option value="Jaén">
+           Jaén
+          </option>
+          <option value="Málaga">
+           Málaga
+          </option>
+          <option value="Sevilla">
+           Sevilla
+          </option>
+         </select>
+        </label>
+        <label>
+         Localidad
+         <input id="json-localidad" name="localidad" required="" type="text"/>
+        </label>
+        <label>
+         Categoría
+         <select id="json-categoria" name="categoria" required="">
+          <option value="">
+           Selecciona una opción
+          </option>
+          <option value="Fortaleza">
+           Fortaleza
+          </option>
+          <option value="Jardín">
+           Jardín
+          </option>
+          <option value="Monasterio">
+           Monasterio
+          </option>
+          <option value="Museo">
+           Museo
+          </option>
+          <option value="Palacio">
+           Palacio
+          </option>
+          <option value="Plaza">
+           Plaza
+          </option>
+          <option value="Puente">
+           Puente
+          </option>
+          <option value="Templo">
+           Templo
+          </option>
+          <option value="Torre">
+           Torre
+          </option>
+          <option value="Yacimiento">
+           Yacimiento
+          </option>
+         </select>
+        </label>
+        <label>
+         Época histórica
+         <select id="json-epoca" name="epoca" required="">
+          <option value="">
+           Selecciona una opción
+          </option>
+          <option value="Antigüedad">
+           Antigüedad
+          </option>
+          <option value="Contemporánea">
+           Contemporánea
+          </option>
+          <option value="Edad Media">
+           Edad Media
+          </option>
+          <option value="Edad Moderna">
+           Edad Moderna
+          </option>
+          <option value="Prehistoria">
+           Prehistoria
+          </option>
+          <option value="Siglo XX">
+           Siglo XX
+          </option>
+         </select>
+        </label>
+        <label class="completo">
+         Duración (minutos)
+         <input id="json-duracion" min="1" name="duracion" required="" step="1" type="number"/>
+        </label>
+        <label class="completo">
+         Descripción
+         <textarea id="json-descripcion" name="descripcion" required="" rows="3"></textarea>
+        </label>
+        <p class="completo nota">
+         La API asignará una imagen predeterminada.
+        </p>
+       </div>
+       <div class="acciones">
+        <button type="submit">
+         Registrar monumento
+        </button>
+       </div>
+      </fieldset>
+     </form>
+     <p aria-live="polite" class="estado" id="estadoJSON" role="status">
+     </p>
+    </section>
+    <section class="panel">
+     <p class="numero">
+      02 / FormData
+     </p>
+     <h2>
+      Alta con imagen
+     </h2>
+     <p>
+      Envío de texto y archivo mediante multipart/form-data.
+     </p>
+     <form enctype="multipart/form-data" id="formularioFormData" method="post">
+      <fieldset>
+       <div class="campos alta">
+        <label class="completo">
+         Nombre
+         <input id="multipart-nombre" name="nombre" required="" type="text"/>
+        </label>
+        <label>
+         Provincia
+         <select id="multipart-provincia" name="provincia" required="">
+          <option value="">
+           Selecciona una opción
+          </option>
+          <option value="Almería">
+           Almería
+          </option>
+          <option value="Cádiz">
+           Cádiz
+          </option>
+          <option value="Córdoba">
+           Córdoba
+          </option>
+          <option value="Granada">
+           Granada
+          </option>
+          <option value="Huelva">
+           Huelva
+          </option>
+          <option value="Jaén">
+           Jaén
+          </option>
+          <option value="Málaga">
+           Málaga
+          </option>
+          <option value="Sevilla">
+           Sevilla
+          </option>
+         </select>
+        </label>
+        <label>
+         Localidad
+         <input id="multipart-localidad" name="localidad" required="" type="text"/>
+        </label>
+        <label>
+         Categoría
+         <select id="multipart-categoria" name="categoria" required="">
+          <option value="">
+           Selecciona una opción
+          </option>
+          <option value="Fortaleza">
+           Fortaleza
+          </option>
+          <option value="Jardín">
+           Jardín
+          </option>
+          <option value="Monasterio">
+           Monasterio
+          </option>
+          <option value="Museo">
+           Museo
+          </option>
+          <option value="Palacio">
+           Palacio
+          </option>
+          <option value="Plaza">
+           Plaza
+          </option>
+          <option value="Puente">
+           Puente
+          </option>
+          <option value="Templo">
+           Templo
+          </option>
+          <option value="Torre">
+           Torre
+          </option>
+          <option value="Yacimiento">
+           Yacimiento
+          </option>
+         </select>
+        </label>
+        <label>
+         Época histórica
+         <select id="multipart-epoca" name="epoca" required="">
+          <option value="">
+           Selecciona una opción
+          </option>
+          <option value="Antigüedad">
+           Antigüedad
+          </option>
+          <option value="Contemporánea">
+           Contemporánea
+          </option>
+          <option value="Edad Media">
+           Edad Media
+          </option>
+          <option value="Edad Moderna">
+           Edad Moderna
+          </option>
+          <option value="Prehistoria">
+           Prehistoria
+          </option>
+          <option value="Siglo XX">
+           Siglo XX
+          </option>
+         </select>
+        </label>
+        <label class="completo">
+         Duración (minutos)
+         <input id="multipart-duracion" min="1" name="duracion" required="" step="1" type="number"/>
+        </label>
+        <label class="completo">
+         Descripción
+         <textarea id="multipart-descripcion" name="descripcion" required="" rows="3"></textarea>
+        </label>
+        <label class="completo">
+         Imagen del monumento
+         <input accept="image/png,image/jpeg,image/webp" id="multipart-imagen" name="imagen" required="" type="file"/>
+         <small>
+          PNG, JPEG o WebP; máximo 5 MiB.
+         </small>
+        </label>
+       </div>
+       <div class="acciones">
+        <button type="submit">
+         Registrar monumento
+        </button>
+       </div>
+      </fieldset>
+     </form>
+     <p aria-live="polite" class="estado" id="estadoFormData" role="status">
+     </p>
+    </section>
+   </div>
+  </main>
+  <footer class="ancho">
+  </footer>
+ </body>
+</html>

@@ -1,0 +1,12 @@
+[
+    {
+        "id": 1,
+        "nombre": "Usuario de prueba",
+        "email": "alumno@andalucia.test",
+        "provincia": "Sevilla",
+        "foto": "img/usuario-generico.svg",
+        "sal": "aec8daa0adf6198f6afde507bfae901b",
+        "hash": "54fce6934fe7383ccdb5fc425e32f137ded0bf05a2f560c7ddfe3103df6b6667ece51acb97ff0972ce59859902124966696e61322da4b5d0006e5e68bbfd85c6",
+        "favoritos": []
+    }
+]

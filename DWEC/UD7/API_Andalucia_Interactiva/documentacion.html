@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API | Andalucía Interactiva</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font: 16px/1.6 system-ui, sans-serif;
+            background: #f2f6f3;
+            color: #19332a;
+            margin: 0
+        }
+
+        header {
+            background: #145b43;
+            color: white;
+            padding: 2.5rem max(1.5rem, calc((100% - 1050px)/2))
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0
+        }
+
+        header p {
+            margin: .5rem 0
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 2rem auto;
+            padding: 0 1.25rem
+        }
+
+        section {
+            background: white;
+            border: 1px solid #d5e0d9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            color: #145b43
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .92rem
+        }
+
+        td,
+        th {
+            padding: .75rem;
+            text-align: left;
+            border-bottom: 1px solid #dde7e0;
+            vertical-align: top
+        }
+
+        th {
+            background: #e8f3ec
+        }
+
+        a {
+            color: #145b43;
+            overflow-wrap: anywhere
+        }
+
+        code,
+        pre {
+            font-family: Consolas, monospace
+        }
+
+        pre {
+            background: #edf3ef;
+            padding: 1rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        footer {
+            color: #526a5f;
+            font-size: .9rem;
+            margin-bottom: 2rem
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <p>IES ALIXAR · DWEC · ASINCRONÍA</p>
+        <h1>API REST Andalucía Interactiva Plus</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Conexión</h2>
+            <p>URL base: <code>http://127.0.0.1:3000</code></p>
+            <p>Requisito: Node.js 22 o superior.</p>
+
+            <p>Arranque: <code>node servidor.js</code>. Mantén la terminal abierta.</p>
+
+            <p>Las consultas GET y las peticiones POST de datos devuelven JSON. La versión Plus incorpora usuarios, inicio de sesión y favoritos.</p>
+
+            <p>Es obligatorio incluir explícitamente <code>Accept: application/json</code>. Si falta o no acepta JSON,
+                se devuelve 406.</p>
+
+            <p>En POST se admite <code>application/json</code> o <code>multipart/form-data</code>. El tipo del cuerpo
+                debe corresponder al formato enviado.</p>
+
+            <p>Las consultas y altas procesadas tienen un retraso simulado de 1.500 ms.</p>
+
+            <p>Algunos errores de cabecera se devuelven inmediatamente.</p>
+
+            <p>La API permite realizar peticiones desde Live Server mediante CORS.</p>
+        </section>
+        <section>
+            <h2>Rutas y ejemplos</h2>
+            <p>Las rutas se muestran como referencia. Si abres una ruta de datos directamente en el navegador,
+                normalmente recibirás 406 porque la navegación no envía explícitamente la cabecera requerida. Para
+                probar una consulta desde una terminal puedes usar <code>curl</code> (en Windows,
+                <code>curl.exe</code>):
+            </p>
+            <pre>curl -H "Accept: application/json" "http://127.0.0.1:3000/monumentos?provincia=Sevilla"</pre>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>Ruta</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/monumentos</code></td>
+                            <td>Dar de alta un monumento. Devuelve el objeto creado y el código 201.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/estado</code></td>
+                            <td>Estado y número de monumentos registrados.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos</code></td>
+                            <td>Todos los monumentos (array de objetos).</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos/1</code></td>
+                            <td>Monumento por ID (objeto).</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/provincias</code></td>
+                            <td>Provincias disponibles (array de cadenas).</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/categorias</code></td>
+                            <td>Categorías disponibles (array de cadenas).</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/epocas</code></td>
+                            <td>Épocas disponibles (array de cadenas).</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?provincia=Sevilla</code></td>
+                            <td>Monumentos de Sevilla.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?categoria=Fortaleza</code></td>
+                            <td>Monumentos de la categoría Fortaleza.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?epoca=Edad%20Media</code></td>
+                            <td>Monumentos medievales.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?duracionMax=60</code></td>
+                            <td>Visitas de hasta 60 minutos, inclusive.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?nombre=castillo</code></td>
+                            <td>Búsqueda parcial por nombre.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?provincia=Almeria&amp;categoria=Fortaleza&amp;duracionMax=70</code></td>
+                            <td>Filtros combinados (AND).</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos/999</code></td>
+                            <td>Ejemplo de error 404.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?duracionMax=abc</code></td>
+                            <td>Ejemplo de error 400.</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/monumentos?provincia=Teruel</code></td>
+                            <td>Sin resultados: array vacío.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section>
+            <h2>Parámetros de consulta</h2>
+            <p><code>provincia</code>, <code>categoria</code>, <code>epoca</code>:
+                coincidencia exacta sin distinguir mayúsculas ni tildes. <code>duracionMax</code>: entero no negativo,
+                en minutos. <code>nombre</code>: coincidencia parcial sin distinguir mayúsculas ni tildes.</p>
+            <p>Se pueden combinar con &amp;. Todos los filtros deben cumplirse. Omite los filtros no seleccionados; los
+                valores vacíos, repetidos o parámetros desconocidos producen un error 400. Codifica los espacios y
+                caracteres especiales en las URL.</p>
+            <p><strong>Categorías:</strong> Fortaleza, Jardín, Monasterio, Museo, Palacio, Plaza, Puente, Templo, Torre,
+                Yacimiento.</p>
+            <p><strong>Épocas:</strong> Antigüedad, Contemporánea, Edad Media, Edad Moderna, Prehistoria, Siglo XX.</p>
+        </section>
+        <section>
+            <h2>Formato de los datos</h2>
+            <p>Cada monumento conserva los campos del proyecto original. La propiedad <code>imagen</code> es ahora una
+                URL absoluta del servidor local, utilizable directamente en el atributo src.</p>
+            <pre>{
+    &quot;id&quot;: 1,
+    &quot;nombre&quot;: &quot;La Alhambra&quot;,
+    &quot;provincia&quot;: &quot;Granada&quot;,
+    &quot;localidad&quot;: &quot;Granada&quot;,
+    &quot;categoria&quot;: &quot;Palacio&quot;,
+    &quot;epoca&quot;: &quot;Edad Media&quot;,
+    &quot;descripcion&quot;: &quot;Ciudad palatina nazarí famosa por sus patios, jardines, torres y decoración geométrica.&quot;,
+    &quot;duracion&quot;: 180,
+    &quot;imagen&quot;: &quot;http://127.0.0.1:3000/img/monumento-01.webp&quot;
+}</pre>
+            <p>Las consultas de colección devuelven un array de objetos como este; la consulta por ID devuelve un único
+                objeto. Las listas de provincias, categorías y épocas devuelven arrays de cadenas.</p>
+        </section>
+        <section>
+            <h2>Alta de monumentos (POST)</h2>
+            <p>Ruta: <code>POST /monumentos</code>. Ambas modalidades requieren <code>Accept: application/json</code> y
+                devuelven un objeto JSON con HTTP 201 si el alta es correcta.</p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo y condiciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>nombre, localidad, descripcion</td>
+                            <td>Texto obligatorio no vacío.</td>
+                        </tr>
+                        <tr>
+                            <td>provincia, categoria, epoca</td>
+                            <td>Texto obligatorio; valores de las listas GET correspondientes.</td>
+                        </tr>
+                        <tr>
+                            <td>duracion</td>
+                            <td>Entero positivo en minutos. Número en JSON; texto numérico en multipart.</td>
+                        </tr>
+                        <tr>
+                            <td>imagen</td>
+                            <td>Solo en multipart: archivo obligatorio PNG, JPEG o WebP, máximo 5 MiB. No se envía en
+                                JSON.</td>
+                        </tr>
+                        <tr>
+                            <td>id</td>
+                            <td>No se envía: se asigna automáticamente en el servidor.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Modalidad A: sin imagen</h3>
+            <p>Content-Type: application/json. El cuerpo es un objeto JSON; el servidor asigna la imagen genérica local.
+            </p>
+            <pre>{
+    "nombre": "Torre del Oro",
+    "provincia": "Sevilla",
+    "localidad": "Sevilla",
+    "categoria": "Torre",
+    "epoca": "Edad Media",
+    "descripcion": "Torre defensiva situada junto al Guadalquivir.",
+    "duracion": 45
+}</pre>
+            <h3>Modalidad B: con imagen</h3>
+            <p>Content-Type: multipart/form-data con delimitador (boundary). El navegador lo genera al enviar FormData:
+                no hay que establecerlo manualmente. El cuerpo contiene los siete campos de texto y el archivo binario
+                en el campo imagen. No se utiliza Base64 ni JSON.stringify.</p>
+            <p>En ambos casos, la respuesta incluye id y la URL absoluta de imagen, utilizable directamente en src.
+                Location identifica el recurso creado. Las altas aparecen en GET posteriores. Los campos desconocidos o
+                repetidos no se admiten. Se admiten nombres de monumento repetidos.</p>
+            <p><strong>Persistencia:</strong> las altas se guardan físicamente en <code>monumentos.json</code> y los
+                archivos subidos en la carpeta <code>uploads/</code> (por ejemplo,
+                <code>uploads/monumento-25.webp</code>). El servidor muestra la ruta del archivo en la terminal. Los
+                datos y las imágenes se conservan al reiniciar. Para recuperar los 24 monumentos originales y eliminar
+                las imágenes subidas (se recupera el usuario de prueba y se eliminan usuarios añadidos y favoritos), detén el servidor y ejecuta <code>node RESTAURAR_API.js</code> desde la carpeta de
+                la API. No se modifican las ilustraciones de <code>img/</code>.
+            </p>
+        </section>
+        <section>
+            <h2>Usuarios, inicio de sesión y favoritos</h2>
+            <p>Las rutas de monumentos de la API original siguen disponibles. Las siguientes rutas amplían sus funcionalidades. Todas requieren <code>Accept: application/json</code>.</p>
+            <div class="scroll"><table><thead><tr><th>Método</th><th>Ruta</th><th>Formato del cuerpo</th><th>Respuesta correcta</th></tr></thead><tbody>
+            <tr><td>POST</td><td><code>/usuarios</code></td><td>multipart/form-data</td><td>201 · Usuario creado</td></tr>
+            <tr><td>POST</td><td><code>/login</code></td><td>application/json</td><td>200 · Datos del usuario</td></tr>
+            <tr><td>GET</td><td><code>/usuarios</code></td><td>Sin cuerpo</td><td>200 · Array de usuarios</td></tr>
+            <tr><td>GET</td><td><code>/usuarios/1</code></td><td>Sin cuerpo</td><td>200 · Datos del usuario</td></tr>
+            <tr><td>GET</td><td><code>/usuarios/1/favoritos</code></td><td>Sin cuerpo</td><td>200 · Array de monumentos favoritos</td></tr>
+            <tr><td>POST</td><td><code>/usuarios/1/favoritos</code></td><td>application/json</td><td>201 · Monumento añadido</td></tr>
+            </tbody></table></div>
+            <h3>Registro de usuario: POST /usuarios</h3>
+            <p>El cuerpo se envía en formato <code>multipart/form-data</code>. Todos los campos son obligatorios. El navegador genera la cabecera Content-Type con su delimitador al enviar FormData; no se establece manualmente.</p>
+            <div class="scroll"><table><thead><tr><th>Campo</th><th>Tipo y condiciones</th></tr></thead><tbody>
+            <tr><td><code>nombre</code></td><td>Texto no vacío, máximo 100 caracteres.</td></tr>
+            <tr><td><code>email</code></td><td>Correo válido, máximo 254 caracteres, no registrado previamente. No distingue mayúsculas.</td></tr>
+            <tr><td><code>password</code></td><td>Texto de 6 a 128 caracteres.</td></tr>
+            <tr><td><code>provincia</code></td><td>Una provincia de la lista GET /provincias.</td></tr>
+            <tr><td><code>foto</code></td><td>Archivo PNG, JPEG o WebP; máximo 5 MiB. No se envía una ruta ni texto Base64.</td></tr>
+            </tbody></table></div>
+            <p>El ID lo genera el servidor. No se admite ningún campo adicional. Ejemplo de respuesta (201) para un nuevo usuario:</p>
+            <pre>{
+    "id": 2,
+    "nombre": "Ana García",
+    "email": "ana@example.test",
+    "provincia": "Sevilla",
+    "foto": "http://127.0.0.1:3000/uploads/usuario-2.webp"
+}</pre>
+            <p>La URL de la foto se puede utilizar directamente en una etiqueta img. La contraseña nunca se devuelve. El alta no inicia sesión automáticamente.</p>
+            <h3>Inicio de sesión: POST /login</h3>
+            <p><strong>Cuenta de prueba incluida:</strong> <code>alumno@andalucia.test</code> · Contraseña: <code>andalucia123</code>.</p>
+            <p>Cabeceras: <code>Accept: application/json</code> y <code>Content-Type: application/json</code>. Cuerpo:</p>
+            <pre>{
+    "email": "alumno@andalucia.test",
+    "password": "andalucia123"
+}</pre>
+            <p>Si las credenciales son correctas, devuelve (200) directamente los datos del usuario:</p>
+            <pre>{
+    "id": 1,
+    "nombre": "Usuario de prueba",
+    "email": "alumno@andalucia.test",
+    "provincia": "Sevilla",
+    "foto": "http://127.0.0.1:3000/img/usuario-generico.svg"
+}</pre>
+            <p>Si las credenciales son incorrectas, devuelve 401. No se genera ningún token ni sesión en el servidor.</p>
+            <h3>Consultar usuarios: GET /usuarios</h3>
+            <p>Devuelve un array de usuarios con los mismos campos que la respuesta del registro. Si no existen usuarios, devuelve [].</p>
+            <h3>Consultar usuario: GET /usuarios/1</h3>
+            <p>Sustituye 1 por el ID del usuario. Devuelve un objeto con sus datos o 404 si no existe.</p>
+            <h3>Añadir favorito: POST /usuarios/1/favoritos</h3>
+            <p>Sustituye 1 por el ID del usuario. Requiere Accept y <code>Content-Type: application/json</code>. El cuerpo contiene únicamente el ID numérico del monumento:</p>
+            <pre>{"monumentoId": 1}</pre>
+            <p>Devuelve el objeto completo del monumento (201). Devuelve 404 si no existe el usuario o el monumento, o 409 si ya está guardado por el usuario.</p>
+            <h3>Consultar favoritos: GET /usuarios/1/favoritos</h3>
+            <p>Sustituye 1 por el ID del usuario. Devuelve un array de objetos monumento completos, con el mismo formato de GET /monumentos. Si no tiene favoritos, devuelve []. Si el usuario no existe, devuelve 404.</p>
+            <p><strong>Importante:</strong> las rutas de usuarios y favoritos son públicas. El ID identifica al usuario, pero no autentica ni autoriza a quien realiza la petición. Solo para prácticas locales con datos ficticios.</p>
+            <h3>Persistencia y restauración</h3>
+            <p>Al inicio existe un usuario de prueba con ID 1. Las cuentas y favoritos se guardan en <code>usuarios.json</code>; las fotos, en <code>uploads/</code>. Se conservan al reiniciar. Las contraseñas se guardan mediante hash con sal, no en texto plano. La restauración recupera el usuario de prueba, elimina los usuarios añadidos, favoritos y fotos subidas, y recupera los 24 monumentos originales.</p>
+            <p>API educativa local: usa nombres, correos, contraseñas y fotos ficticios. Las imágenes se sirven públicamente en el servidor local; no es una aplicación diseñada para producción.</p>
+        </section>
+        <section>
+            <h2>Códigos de estado</h2>
+            <p><strong>200:</strong> Consulta correcta (incluye el caso sin resultados: []).</p>
+
+            <p><strong>201:</strong> Alta correcta.</p>
+
+            <p><strong>400:</strong> Parámetros o datos incorrectos, o JSON inválido.</p>
+
+            <p><strong>401:</strong> Credenciales incorrectas.</p>
+            <p><strong>409:</strong> Email ya registrado o favorito duplicado.</p>
+            <p><strong>404:</strong> Ruta o ID inexistente.</p>
+
+            <p><strong>405:</strong> Método no permitido.</p>
+
+            <p><strong>406:</strong> Falta la aceptación explícita de JSON.</p>
+
+            <p><strong>413:</strong> Cuerpo demasiado grande (máximo 64 KiB para JSON, 6 MiB para multipart y 5 MiB para
+                el archivo).</p>
+
+            <p><strong>415:</strong> Content-Type ausente o incorrecto en POST, o formato de imagen no admitido.</p>
+
+            <p><strong>500:</strong> Error interno del servidor.</p>
+
+            <p>Los errores JSON contienen una propiedad <code>error</code> con un mensaje.</p>
+        </section>
+        <footer>ESTA ES UNA API EDUCATIVA, PARA PODER TRABAJAR SIN INTERNET</footer>
+    </main>
+</body>
+
+</html>
