@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Online · Práctica UD7</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Tienda Online</h1>
+        <div id="usuario" hidden>
+            <img id="fotoUsuario" alt="">
+            <span id="nombreUsuario"></span>
+            <button id="cerrarSesion" type="button">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ACCESO -->
+        <section id="acceso">
+            <h2>Iniciar sesión</h2>
+            <form id="formLogin">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" required>
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p id="cargaLogin" class="carga" hidden>Cargando…</p>
+            <p id="mensajeLogin" class="mensaje"></p>
+        </section>
+
+        <!-- PORTAL -->
+        <div id="portal" hidden>
+            <section class="apartado">
+                <h2>Productos por categoría</h2>
+                <form id="formCategoria">
+                    <select id="categoria" required>
+                        <option value="">-- Elige una categoría --</option>
+                        <option value="smartphones">Smartphones</option>
+                        <option value="laptops">Portátiles</option>
+                        <option value="fragrances">Perfumes</option>
+                        <option value="groceries">Alimentación</option>
+                        <option value="furniture">Muebles</option>
+                        <option value="sunglasses">Gafas de sol</option>
+                    </select>
+                    <button type="submit">Consultar</button>
+                </form>
+                <p id="cargaCategoria" class="carga" hidden>Cargando…</p>
+                <p id="mensajeCategoria" class="mensaje"></p>
+                <p>Resultados: <span id="totalCategoria"></span></p>
+                <div id="resultadosCategoria" class="resultados"></div>
+            </section>
+
+            <section class="apartado">
+                <h2>Buscar por nombre</h2>
+                <form id="formBusqueda">
+                    <input type="text" id="textoBusqueda" placeholder="Ej: phone, red lipstick…" required>
+                    <button type="submit">Buscar</button>
+                </form>
+                <p id="cargaBusqueda" class="carga" hidden>Cargando…</p>
+                <p id="mensajeBusqueda" class="mensaje"></p>
+                <p>Coincidencias: <span id="totalBusqueda"></span></p>
+                <div id="resultadosBusqueda" class="resultados"></div>
+            </section>
+        </div>
+    </main>
+
+    <!--
+        ESTRUCTURA DE REFERENCIA DE UNA TARJETA (créala con el DOM, sin innerHTML):
+
+        <article class="tarjeta">
+            <img src="thumbnail del producto" alt="title del producto">
+            <div class="tarjeta-contenido">
+                <h3>title</h3>
+                <p class="precio">price €</p>
+                <p class="meta">brand · category</p>
+                <p class="meta">Valoración: rating · Stock: stock</p>
+                <p class="descripcion">description</p>
+            </div>
+        </article>
+    -->
+</body>
+</html>
