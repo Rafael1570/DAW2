@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta por categoría | Monumentos de Andalucía</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/monumentos.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecera">
+        <div class="contenedor marca">
+            <span class="marca-icono" aria-hidden="true">A</span>
+            <h1>Monumentos de Andalucía</h1>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="panel" aria-labelledby="tituloBusqueda">
+            <h2 id="tituloBusqueda">Consulta de monumentos por categoría</h2>
+
+            <div class="controles-busqueda">
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria">
+                        <option value="Palacio">Palacio</option>
+                        <option value="Fortaleza">Fortaleza</option>
+                        <option value="Museo">Museo</option>
+                        <option value="Monasterio">Monasterio</option>
+                        <option value="Templo">Templo</option>
+                        <option value="Plaza">Plaza</option>
+                        <option value="Puente">Puente</option>
+                        <option value="Torre">Torre</option>
+                        <option value="Yacimiento">Yacimiento</option>
+                    </select>
+                </div>
+                <button type="button" id="btnBuscar">Buscar monumentos</button>
+            </div>
+
+            <p id="cargaBusqueda" class="carga oculto" role="status">Buscando monumentos…</p>
+            <p id="mensajeBusqueda" class="mensaje oculto" role="status"></p>
+            <p id="total" class="total" role="status"></p>
+            <div id="resultados" class="tarjetas"></div>
+        </section>
+
+        <!-- Estructura HTML de referencia de cada tarjeta:
+        <article class="tarjeta">
+            <img src="URL de la imagen" alt="Nombre del monumento">
+            <div class="tarjeta-cuerpo">
+                <h3>Nombre</h3>
+            </div>
+        </article>
+        -->
+    </main>
+
+    <footer class="pie">Monumentos de Andalucía</footer>
+</body>
+
+</html>

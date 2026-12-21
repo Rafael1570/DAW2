@@ -1,0 +1,67 @@
+:root {
+    --verde: #17684a;
+    --verde-oscuro: #114d38;
+    --fondo: #f3f6f2;
+    --texto: #1d3129;
+    --suave: #54685f;
+    --borde: #d7e2da;
+}
+
+* { box-sizing: border-box; }
+.oculto { display: none; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.45; }
+.contenedor { width: min(1120px, 92%); margin: 0 auto; }
+.cabecera { background: var(--verde-oscuro); color: white; padding: 18px 0; }
+.marca { display: flex; align-items: center; gap: 14px; }
+.marca-icono { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 2px solid #d6ebd9; border-radius: 12px; font-size: 25px; font-weight: bold; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 24px; line-height: 1.2; }
+h2 { font-size: 24px; line-height: 1.25; }
+main { flex: 1; padding: 26px 0 32px; }
+.panel { background: white; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; box-shadow: 0 3px 12px #20372a08; }
+.panel-alta { max-width: 560px; margin: 12px auto; padding: 28px; }
+form { margin-top: 20px; }
+#formAltaUsuario { display: flex; flex-direction: column; gap: 5px; }
+#formAltaUsuario input, #formAltaUsuario select { margin-bottom: 8px; }
+#formAltaUsuario input[type="file"] { margin-bottom: 0; }
+#formAltaUsuario button { margin-top: 10px; }
+label { font-size: 14px; font-weight: bold; display: block; }
+input, select, button { font: inherit; border-radius: 7px; min-height: 42px; }
+input, select { background: white; border: 1px solid #aebfb4; padding: 9px 12px; width: 100%; color: var(--texto); }
+input[type="file"] { padding: 7px; }
+input::file-selector-button { font: inherit; color: var(--verde-oscuro); background: #e7f3e9; border: 1px solid var(--borde); padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-right: 8px; }
+button { border: 1px solid var(--verde); background: var(--verde); color: white; font-weight: bold; padding: 9px 19px; cursor: pointer; }
+button:hover { background: var(--verde-oscuro); }
+button:disabled { opacity: .6; cursor: not-allowed; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #76b897; outline-offset: 2px; }
+.texto-secundario { font-size: 13px; color: var(--suave); }
+.controles-busqueda { margin-top: 20px; display: flex; align-items: flex-end; gap: 12px; }
+.campo { flex: 1; max-width: 450px; }
+.campo label { margin-bottom: 5px; }
+
+.carga, .mensaje { margin-top: 12px; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+.carga { color: var(--verde-oscuro); background: #e7f3e9; }
+.carga::before { content: ''; display: inline-block; vertical-align: middle; width: 13px; height: 13px; border: 2px solid #a9cdb6; border-top-color: var(--verde); border-radius: 50%; margin-right: 8px; animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.mensaje { background: #e7f3e9; color: var(--texto); }
+.mensaje.error { background: #fcebea; color: #9c2923; }
+.total { margin-top: 16px; font-size: 14px; font-weight: bold; color: var(--verde); }
+.total:empty { display: none; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 15px; margin-top: 12px; }
+.tarjetas:empty { display: none; }
+.tarjeta { border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; max-width: 100%; background: white; }
+.tarjeta > img { display: block; width: 100%; height: 150px; object-fit: cover; background: #e7eee8; }
+.tarjeta-cuerpo { padding: 13px; }
+.tarjeta h3 { font-size: 18px; color: var(--verde-oscuro); margin-bottom: 5px; }
+.ubicacion, .datos, .duracion { font-size: 12px; color: var(--suave); margin-bottom: 4px; }
+.duracion { font-weight: bold; color: var(--verde); }
+.descripcion { font-size: 13px; margin-top: 8px; }
+.pie { text-align: center; color: var(--suave); border-top: 1px solid var(--borde); padding: 15px; font-size: 12px; }
+@media (max-width: 560px) {
+    .controles-busqueda { align-items: stretch; flex-direction: column; }
+    .campo { max-width: none; }
+    .panel, .panel-alta { padding: 16px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .carga::before { animation: none; } }

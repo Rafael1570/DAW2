@@ -8,5 +8,35 @@
         "sal": "aec8daa0adf6198f6afde507bfae901b",
         "hash": "54fce6934fe7383ccdb5fc425e32f137ded0bf05a2f560c7ddfe3103df6b6667ece51acb97ff0972ce59859902124966696e61322da4b5d0006e5e68bbfd85c6",
         "favoritos": []
+    },
+    {
+        "id": 2,
+        "nombre": "afafafasfa",
+        "email": "aaaa@gmail.com",
+        "provincia": "Almería",
+        "foto": "uploads/usuario-2.png",
+        "sal": "df42ef342921b137fc98aeae57e2da9d",
+        "hash": "76ff2822760baf069fe6ca454574a1259b896bd228a970b79d8de8e5060c24114457e0e8308ace22cd57619c35036cff01e369e561b545cb85f98ad9066bd26c",
+        "favoritos": []
+    },
+    {
+        "id": 3,
+        "nombre": "afafafasfa",
+        "email": "aaa3@gmail.com",
+        "provincia": "Almería",
+        "foto": "uploads/usuario-3.png",
+        "sal": "6c8c014cfe1e419e1211e95b4675b589",
+        "hash": "648d378d96e9fd11568ca2e42be7832e5ad12464965c02501b552bea5ed34c06d90b7b1290039a1384df3c13f8bbceae3ac93ed8535a114e5377a45c5f7cba45",
+        "favoritos": []
+    },
+    {
+        "id": 4,
+        "nombre": "afdadfa",
+        "email": "aaaaaaaa@gmail.com",
+        "provincia": "Almería",
+        "foto": "uploads/usuario-4.png",
+        "sal": "9c4184b047df068edbb2973e63077d47",
+        "hash": "bfdf2721b515d2ea563e7e880a5dc1ef8171324b9b315afcaaef4a39edc5899e878f58301c3546879eadc2f73b6b8102863b1f63275c02e95ccaeccb58a584e7",
+        "favoritos": []
     }
 ]
