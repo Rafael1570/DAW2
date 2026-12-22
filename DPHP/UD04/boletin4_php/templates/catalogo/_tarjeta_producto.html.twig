@@ -1,0 +1,6 @@
+<tr{% if destacada %} class="destacada"{% endif %}>
+    <td>{{ numero }}</td>
+    <td>{{ producto.nombre|upper }}</td>
+    <td>{{ producto.precio|number_format(2, ',', '.') }} €</td>
+    <td>{{ producto.stock == 0 ? 'Agotado' : producto.stock }}</td>
+</tr>

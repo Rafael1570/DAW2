@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Blog — Inicio{% endblock %}
+
+{% block body %}
+    <h1>Blog</h1>
+    {% for id, articulo in articulos %}
+        <article>
+            <h2><a href="{{ path('app_blog_articulo', {id: id}) }}">{{ articulo.titulo }}</a></h2>
+            <p><small>{{ articulo.fechaPublicacion|date('d/m/Y') }}</small></p>
+            <p>{{ articulo.resumen }}</p>
+        </article>
+    {% else %}
+        <p>No hay artículos publicados</p>
+    {% endfor %}
+{% endblock %}

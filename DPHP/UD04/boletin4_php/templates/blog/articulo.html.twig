@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ articulo.titulo }}{% endblock %}
+
+{% block body %}
+    <article>
+        <h1>{{ articulo.titulo }}</h1>
+        <p><small>{{ articulo.fechaPublicacion|date('d/m/Y') }}</small></p>
+        <p>{{ articulo.contenido }}</p>
+    </article>
+    <p><a href="{{ path('app_blog') }}">Volver al blog</a></p>
+{% endblock %}

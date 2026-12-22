@@ -1,0 +1,9 @@
+{% macro campoTexto(etiqueta, nombre, valor, error) %}
+    <p>
+        <label for="{{ nombre }}">{{ etiqueta }}</label><br>
+        <input type="text" id="{{ nombre }}" name="{{ nombre }}" value="{{ valor }}">
+        {% if error is not empty %}
+            <br><span style="color: red">{{ error }}</span>
+        {% endif %}
+    </p>
+{% endmacro %}

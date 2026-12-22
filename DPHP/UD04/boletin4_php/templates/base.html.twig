@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html>
+ha<!DOCTYPE html>
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,6 +20,23 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header>
+            <p>Boletín UD04: Twig</p>
+            <nav>
+                <a href="{{ path('app_catalogo') }}">Catálogo</a> |
+                <a href="{{ path('app_cliente', {id: 1}) }}">Cliente con teléfono</a> |
+                <a href="{{ path('app_cliente', {id: 2}) }}">Cliente sin teléfono</a> |
+                <a href="{{ path('app_blog') }}">Blog</a> |
+                <a href="{{ path('app_registro') }}">Registro</a>
+            </nav>
+        </header>
+
+        <main>
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer>
+            <p>DWESE - UD04</p>
+        </footer>
     </body>
 </html>

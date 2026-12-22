@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catálogo{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 0.5rem 1rem; }
+        .destacada { background-color: #ffe9a8; }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <h1>Catálogo</h1>
+
+    {% if productos is empty %}
+        <p>No hay productos disponibles</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                    {% include 'catalogo/_tarjeta_producto.html.twig' with {
+                        producto: producto,
+                        numero: loop.index,
+                        destacada: loop.first,
+                    } only %}
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
